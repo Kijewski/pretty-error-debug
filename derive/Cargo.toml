@@ -2,7 +2,7 @@
 name = "pretty-error-debug-derive"
 license = "MIT OR Apache-2.0 OR Apache-2.0 WITH LLVM-exception"
 description = "Derive `std::fmt::Debug` using `pretty_error_debug`"
-version = "0.3.2"
+version = "0.3.3"
 authors.workspace = true
 repository.workspace = true
 edition.workspace = true

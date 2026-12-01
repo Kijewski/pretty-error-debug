@@ -9,7 +9,7 @@ edition = "2024"
 rust-version = "1.85"
 
 [workspace.dependencies]
-pretty-error-debug-derive = { version = "0.3.2", path = "derive" }
+pretty-error-debug-derive = { version = "0.3.3", path = "derive" }
 
 [workspace.lints.rust]
 unknown_lints = { level = "allow", priority = -1 }
