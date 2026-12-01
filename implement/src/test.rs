@@ -1,3 +1,5 @@
+#![allow(clippy::expect_used)] // only in tests
+
 extern crate alloc;
 
 mod pretty_error_debug {
@@ -130,18 +132,24 @@ Caused by:
 
 #[test]
 fn test_derive() {
-    let outcome = alloc::format!("{:?}", outer().unwrap_err());
+    let outcome = alloc::format!("{:?}", outer().expect_err("outer() should return Err"));
     assert_eq!(EXPECTED, &outcome);
 }
 
 #[test]
 fn test_wrapper() {
-    let outcome = alloc::format!("{:?}", Wrapper::from(simple_outer().unwrap_err()));
+    let outcome = alloc::format!(
+        "{:?}",
+        Wrapper::from(simple_outer().expect_err("simple_outer() should return Err"))
+    );
     assert_eq!(EXPECTED, &outcome);
 }
 
 #[test]
 fn test_display() {
-    let outcome = alloc::format!("{}", Display(&simple_outer().unwrap_err()));
+    let outcome = alloc::format!(
+        "{}",
+        Display(&simple_outer().expect_err("simple_outer() should return Err"))
+    );
     assert_eq!(EXPECTED, &outcome);
 }

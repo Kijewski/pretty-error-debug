@@ -1,13 +1,14 @@
+// SPDX-FileCopyrightText: 2022-2026 René Kijewski <crates.io@k6i.de>
 // SPDX-License-Identifier: MIT OR Apache-2.0
 
 //! # pretty-error-debug
 //!
 //! [![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/Kijewski/pretty-error-debug/ci.yml?branch=main&logo=github&style=flat-square)](https://github.com/Kijewski/pretty-error-debug/actions/workflows/ci.yml)
 //! [![Crates.io](https://img.shields.io/crates/v/pretty-error-debug?logo=rust&style=flat-square)](https://crates.io/crates/pretty-error-debug)
-//! ![Minimum supported Rust version: 1.56](https://img.shields.io/badge/rustc-1.56+-important?logo=rust&style=flat-square "Minimum Supported Rust Version: 1.56")
+//! ![Minimum supported Rust version: 1.85](https://img.shields.io/badge/rustc-1.85+-important?logo=rust&style=flat-square "Minimum Supported Rust Version: 1.85")
 //! [![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-informational?logo=apache&style=flat-square)](/LICENSE-MIT "License: MIT OR Apache-2.0")
 //!
-//! Display a the chain of an error. Most useful as [`Result<(), E>`](std::result::Result) for your `fn main()`,
+//! Display a the chain of an error. Most useful as [`Result<(), E>`](core::result::Result) for your `fn main()`,
 //! and in conjunction with [`thiserror`](https://crates.io/crates/thiserror).
 //!
 //! This crate simply <del>plagiarized</del> <ins>extracted</ins> all the relevant formatting code from
@@ -19,7 +20,7 @@
 //! Error: Got a 'middle' error
 //!
 //! Caused by:
-//!     1: A nested error occured
+//!     1: A nested error occurred
 //!     2: 'inner' failed
 //!     3: Caught an error: Not implemented, yet.
 //! ```
@@ -63,8 +64,8 @@
 //! ## Without `thiserror`
 //!
 //! ```rust
-//! use std::error::Error;
-//! use std::fmt::{self, Write};
+//! use core::error::Error;
+//! use core::fmt::{self, Write};
 //! #
 //! # #[derive(Debug)] pub struct Error1;
 //! # impl Error for Error1 {}
@@ -115,12 +116,6 @@
 //!
 
 #![no_std]
-#![cfg_attr(docsrs, feature(doc_cfg, doc_auto_cfg))]
-
-#[rustversion::before(1.81.0)]
-extern crate std;
-#[rustversion::since(1.81.0)]
-use core as std;
 
 mod implementation;
 #[cfg(test)]
@@ -128,9 +123,9 @@ mod test;
 
 #[cfg(feature = "derive")]
 #[doc(hidden)]
-pub use core;
+pub use core as __core;
+use core::error::Error;
 use core::fmt;
-use std::error::Error;
 
 #[cfg(feature = "derive")]
 pub use pretty_error_debug_derive::PrettyDebug as Debug;
@@ -153,10 +148,10 @@ pub use self::implementation::pretty_error_debug;
 ///     #[derive(Debug)]
 ///     pub struct SomeError;
 ///
-///     impl std::error::Error for SomeError {}
+///     impl core::error::Error for SomeError {}
 ///
-///     impl std::fmt::Display for SomeError {
-///         fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+///     impl core::fmt::Display for SomeError {
+///         fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
 ///             f.write_str("Something went wrong")
 ///         }
 ///     }
