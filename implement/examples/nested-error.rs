@@ -4,17 +4,17 @@
 //! Error: Got a 'middle' error
 //!
 //! Caused by:
-//!     1: A nested error occured
+//!     1: A nested error occurred
 //!     2: 'inner' failed
 //!     3: Caught an error: Not implemented, yet.
 //! ```
 
-fn main() -> Result<(), pretty_error_debug::Wrapper<Outer>> {
+fn main() -> Result<(), Outer> {
     outer()?;
     Ok(())
 }
 
-#[derive(Debug, thiserror::Error)]
+#[derive(pretty_error_debug::Debug, thiserror::Error)]
 enum Outer {
     #[error("Got a 'middle' error")]
     Middle(#[from] Middle),
@@ -27,7 +27,7 @@ fn outer() -> Result<(), Outer> {
 
 #[derive(Debug, thiserror::Error)]
 enum Middle {
-    #[error("A nested error occured")]
+    #[error("A nested error occurred")]
     Nested(#[from] Nested),
 }
 

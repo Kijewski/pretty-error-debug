@@ -1,35 +1,19 @@
-[package]
-name = "pretty-error-debug"
-version = "0.3.2"
+[workspace]
+resolver = "3"
+members = ["derive", "implement"]
+
+[workspace.package]
 authors = ["René Kijewski <crates.io@k6i.de>"]
 repository = "https://github.com/Kijewski/pretty-error-debug"
-license = "MIT OR Apache-2.0"
-edition = "2021"
-rust-version = "1.61"
-description = "If the process ends with an `Error`, write out the `Error` message and chain."
-categories = ["rust-patterns", "no-std", "command-line-interface"]
-keywords = ["error", "error-handling", "cli", "no-std"]
+edition = "2024"
+rust-version = "1.85"
 
-[dependencies]
-pretty-error-debug-derive = { version = "0.3.1", optional = true, path = "derive" }
-rustversion = "1.0.0"
+[workspace.dependencies]
+pretty-error-debug-derive = { version = "0.3.2", path = "derive" }
 
-[dev-dependencies]
-thiserror = "2.0.12"
-
-[features]
-default = ["derive"]
-derive = ["pretty-error-debug-derive"]
-
-[package.metadata.docs.rs]
-all-features = true
-rustdoc-args = ["--cfg", "docsrs"]
-
-[workspace]
-members = [".", "derive"]
-
-[lints.rust]
-unsafe_code = "forbid"
+[workspace.lints.rust]
+unknown_lints = { level = "allow", priority = -1 }
+unsafe_code = { level = "deny", priority = -1 }
 
 absolute_paths_not_starting_with_crate = "warn"
 elided_lifetimes_in_paths = "warn"
@@ -43,14 +27,12 @@ noop_method_call = "warn"
 single_use_lifetimes = "warn"
 trivial_casts = "warn"
 unreachable_pub = "warn"
-unused_lifetimes = "warn"
-unused_results = "warn"
+unused_crate_dependencies = "warn"
 warnings = "warn"
 
-[lints.clippy]
+[workspace.lints.clippy]
 collapsible_match = "warn"
 expect_used = "warn"
-match_bool = "warn"
 match_ref_pats = "warn"
 match_same_arms = "warn"
 match_single_binding = "warn"
@@ -62,4 +44,4 @@ redundant_pattern = "warn"
 redundant_pattern_matching = "warn"
 single_match = "warn"
 single_match_else = "warn"
-# unwrap_used = "warn"
+unwrap_used = "warn"

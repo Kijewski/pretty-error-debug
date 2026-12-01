@@ -1,0 +1,28 @@
+[package]
+name = "pretty-error-debug"
+license = "MIT OR Apache-2.0"
+description = "If the process ends with an `Error`, write out the `Error` message and chain."
+categories = ["rust-patterns", "no-std", "command-line-interface"]
+keywords = ["error", "error-handling", "cli", "no-std"]
+version = "0.3.2"
+authors.workspace = true
+repository.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--generate-link-to-definition", "--cfg=docsrs"]
+
+[dependencies]
+pretty-error-debug-derive = { workspace = true, optional = true }
+
+[dev-dependencies]
+thiserror = "2.0.12"
+
+[features]
+default = ["derive"]
+derive = ["dep:pretty-error-debug-derive"]
+
+[lints]
+workspace = true

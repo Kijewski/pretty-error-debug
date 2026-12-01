@@ -1,4 +1,5 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0 WITH LLVM-exception
+// SPDX-FileCopyrightText: 2022-2026 René Kijewski <crates.io@k6i.de>
+// SPDX-License-Identifier: MIT OR Apache-2.0 OR Apache-2.0 WITH LLVM-exception
 
 //! Derive macro for `pretty_error_debug`
 
@@ -8,21 +9,21 @@ use proc_macro::TokenStream;
 use quote::quote_spanned;
 use syn::{DeriveInput, parse_macro_input};
 
-/// Derive `std::fmt::Debug` using `pretty_error_debug`
+/// Derive `core::fmt::Debug` using `pretty_error_debug`
 ///
 /// For `struct MyError` this code would be derived:
 ///
 /// ```rust
 /// #   struct MyError;
-/// #   impl std::error::Error for MyError {}
-/// #   impl std::fmt::Display for MyError {
-/// #       fn fmt(&self, _: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+/// #   impl core::error::Error for MyError {}
+/// #   impl core::fmt::Display for MyError {
+/// #       fn fmt(&self, _: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
 /// #           Ok(())
 /// #       }
 /// #   }
-/// impl std::fmt::Debug for MyError {
+/// impl core::fmt::Debug for MyError {
 ///     #[inline]
-///     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+///     fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
 /// #       /*
 ///         pretty_error_debug::pretty_error_debug(self, f)
 /// #       */ Ok(())
@@ -41,14 +42,14 @@ pub fn pretty_error_debug_derive_debug(input: TokenStream) -> TokenStream {
         const _: () = {
             #[automatically_derived]
             #[allow(unused_qualifications)]
-            impl #impl_generics pretty_error_debug::core::fmt::Debug
+            impl #impl_generics pretty_error_debug::__core::fmt::Debug
             for #ident #ty_generics #where_clause
             {
                 #[inline]
                 fn fmt(
                     &self,
-                    f: &mut pretty_error_debug::core::fmt::Formatter<'_>,
-                ) -> pretty_error_debug::core::fmt::Result {
+                    f: &mut pretty_error_debug::__core::fmt::Formatter<'_>,
+                ) -> pretty_error_debug::__core::fmt::Result {
                     pretty_error_debug::pretty_error_debug(self, f)
                 }
             }

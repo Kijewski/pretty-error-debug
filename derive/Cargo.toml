@@ -1,16 +1,23 @@
 [package]
 name = "pretty-error-debug-derive"
-version = "0.3.1"
-authors = ["René Kijewski <crates.io@k6i.de>"]
-repository = "https://github.com/Kijewski/pretty-error-debug"
-license = "MIT OR Apache-2.0 WITH LLVM-exception"
-edition = "2021"
-rust-version = "1.61"
+license = "MIT OR Apache-2.0 OR Apache-2.0 WITH LLVM-exception"
 description = "Derive `std::fmt::Debug` using `pretty_error_debug`"
+version = "0.3.2"
+authors.workspace = true
+repository.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--generate-link-to-definition", "--cfg=docsrs"]
 
 [lib]
 proc-macro = true
 
 [dependencies]
-quote = "1.0.7"
-syn = "2.0.3"
+quote = "1.0.35"
+syn = "3.0.1"
+
+[lints]
+workspace = true
